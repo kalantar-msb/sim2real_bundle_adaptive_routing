@@ -1,0 +1,29 @@
+{
+  "namespace": "kalantar",
+  "registry": "ghcr.io/kalantar",
+  "repo_name": "llm-d-inference-scheduler",
+  "storage_class": "ibm-spectrum-scale-fileset",
+  "is_openshift": true,
+  "tektonc_dir": "/Users/kalantar/projects/go.workspace/src/github.com/inference-sim/sim2real/tektonc-data-collection",
+  "sim2real_root": "/Users/kalantar/projects/go.workspace/src/github.com/inference-sim/sim2real",
+  "container_runtime": "podman",
+  "current_run": "ar",
+  "setup_timestamp": "2026-04-22T14:12:30Z",
+  "workspaces": {
+    "model-cache": {
+      "persistentVolumeClaim": {
+        "claimName": "model-pvc"
+      }
+    },
+    "data-storage": {
+      "persistentVolumeClaim": {
+        "claimName": "data-pvc"
+      }
+    },
+    "hf-credentials": {
+      "secret": {
+        "secretName": "hf-secret"
+      }
+    }
+  }
+}

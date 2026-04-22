@@ -1,0 +1,16 @@
+{
+  "plugin_type": "adaptive-routing-scorer",
+  "files_created": ["pkg/plugins/scorer/adaptive_routing.go", "pkg/plugins/scorer/adaptive_routing_test.go"],
+  "files_modified": ["pkg/plugins/register.go"],
+  "package": "scorer",
+  "register_file": "pkg/plugins/register.go",
+  "test_commands": [
+    ["go", "build", "./pkg/plugins/scorer/..."],
+    ["go", "vet", "./pkg/plugins/scorer/..."],
+    ["go", "test", "-timeout", "10m", "./pkg/plugins/scorer/...", "-v"]
+  ],
+  "config_kind": "EndpointPickerConfig",
+  "helm_path": "gaie.treatment.helmValues.inferenceExtension.pluginsCustomConfig.custom-plugins.yaml",
+  "treatment_config_generated": true,
+  "description": "Adaptive routing scorer that replaces fixed 3:2:2 weights with spread-driven adaptive blend of prefix-cache affinity and load balancing"
+}

@@ -1,0 +1,18 @@
+{
+  "round": 1,
+  "timestamp": "2026-04-22T14:58:04.922324+00:00",
+  "verdict": "NEEDS_CHANGES",
+  "consensus": false,
+  "approve_count": 0,
+  "total_successful": 1,
+  "issues": [
+    {
+      "category": "code-quality",
+      "description": "Score method does not log requestID at TRACE level",
+      "files": [
+        "pkg/plugins/scorer/adaptive_routing.go"
+      ],
+      "resolved": true
+    }
+  ]
+}

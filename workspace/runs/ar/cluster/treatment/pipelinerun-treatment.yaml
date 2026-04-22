@@ -1,0 +1,98 @@
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  name: treatment-ar
+  namespace: kalantar
+spec:
+  params:
+  - name: namespace
+    value: kalantar
+  - name: experimentId
+    value: ar
+  - name: runName
+    value: ar
+  - name: workloadName-treatment-w1-prefix-heavy
+    value: w1_prefix_heavy
+  - name: workloadSpec-treatment-w1-prefix-heavy
+    value: "{aggregate_rate: 80, clients: [{arrival: {process: poisson}, id: chat-system-A,\
+      \ input_distribution: {\n        params: {max: 1024, mean: 512, min: 128, std_dev:\
+      \ 128}, type: gaussian}, output_distribution: {\n        params: {max: 512,\
+      \ mean: 256, min: 32, std_dev: 64}, type: gaussian}, prefix_group: system-prompt-A,\n\
+      \      prefix_length: 512, rate_fraction: 0.4, streaming: true}, {arrival: {process:\
+      \ poisson},\n      id: chat-system-B, input_distribution: {params: {max: 1024,\
+      \ mean: 512, min: 128,\n          std_dev: 128}, type: gaussian}, output_distribution:\
+      \ {params: {max: 512,\n          mean: 256, min: 32, std_dev: 64}, type: gaussian},\
+      \ prefix_group: system-prompt-B,\n      prefix_length: 512, rate_fraction: 0.4,\
+      \ streaming: true}, {arrival: {process: poisson},\n      id: cold-queries, input_distribution:\
+      \ {params: {max: 512, mean: 256, min: 64,\n          std_dev: 64}, type: gaussian},\
+      \ output_distribution: {params: {max: 256,\n          mean: 128, min: 32, std_dev:\
+      \ 32}, type: gaussian}, rate_fraction: 0.2, streaming: true}],\n  num_requests:\
+      \ 4000, seed: 42, version: '2'}"
+  - name: workloadName-treatment-w2-cold-burst
+    value: w2_cold_burst
+  - name: workloadSpec-treatment-w2-cold-burst
+    value: "{aggregate_rate: 80, clients: [{arrival: {process: poisson}, id: warm-steady,\
+      \ input_distribution: {\n        params: {max: 1024, mean: 512, min: 128, std_dev:\
+      \ 128}, type: gaussian}, output_distribution: {\n        params: {max: 512,\
+      \ mean: 256, min: 32, std_dev: 64}, type: gaussian}, prefix_group: shared-context,\n\
+      \      prefix_length: 1024, rate_fraction: 0.5, streaming: true}, {arrival:\
+      \ {process: poisson},\n      id: cold-burst, input_distribution: {params: {max:\
+      \ 1024, mean: 512, min: 128,\n          std_dev: 128}, type: gaussian}, output_distribution:\
+      \ {params: {max: 512,\n          mean: 256, min: 32, std_dev: 64}, type: gaussian},\
+      \ rate_fraction: 0.5, streaming: true}],\n  num_requests: 4000, seed: 42, version:\
+      \ '2'}"
+  - name: workloadName-treatment-w3-prefix-critical
+    value: w3_prefix_critical
+  - name: workloadSpec-treatment-w3-prefix-critical
+    value: "{aggregate_rate: 30, clients: [{arrival: {process: poisson}, id: rag-tenant-A,\
+      \ input_distribution: {\n        params: {max: 8320, mean: 8224, min: 8192,\
+      \ std_dev: 32}, type: gaussian},\n      output_distribution: {params: {max:\
+      \ 32, mean: 16, min: 4, std_dev: 4}, type: gaussian},\n      prefix_group: system-prompt-A,\
+      \ prefix_length: 8192, rate_fraction: 0.15, streaming: true},\n    {arrival:\
+      \ {process: poisson}, id: rag-tenant-B, input_distribution: {params: {\n   \
+      \       max: 8320, mean: 8224, min: 8192, std_dev: 32}, type: gaussian}, output_distribution:\
+      \ {\n        params: {max: 32, mean: 16, min: 4, std_dev: 4}, type: gaussian},\
+      \ prefix_group: system-prompt-B,\n      prefix_length: 8192, rate_fraction:\
+      \ 0.15, streaming: true}, {arrival: {process: poisson},\n      id: rag-tenant-C,\
+      \ input_distribution: {params: {max: 8320, mean: 8224, min: 8192,\n        \
+      \  std_dev: 32}, type: gaussian}, output_distribution: {params: {max: 32, mean:\
+      \ 16,\n          min: 4, std_dev: 4}, type: gaussian}, prefix_group: system-prompt-C,\
+      \ prefix_length: 8192,\n      rate_fraction: 0.15, streaming: true}, {arrival:\
+      \ {process: poisson}, id: rag-tenant-D,\n      input_distribution: {params:\
+      \ {max: 8320, mean: 8224, min: 8192, std_dev: 32},\n        type: gaussian},\
+      \ output_distribution: {params: {max: 32, mean: 16, min: 4,\n          std_dev:\
+      \ 4}, type: gaussian}, prefix_group: system-prompt-D, prefix_length: 8192,\n\
+      \      rate_fraction: 0.15, streaming: true}, {arrival: {process: poisson},\
+      \ id: rag-tenant-E,\n      input_distribution: {params: {max: 8320, mean: 8224,\
+      \ min: 8192, std_dev: 32},\n        type: gaussian}, output_distribution: {params:\
+      \ {max: 32, mean: 16, min: 4,\n          std_dev: 4}, type: gaussian}, prefix_group:\
+      \ system-prompt-E, prefix_length: 8192,\n      rate_fraction: 0.1, streaming:\
+      \ true}, {arrival: {process: poisson}, id: rag-tenant-F,\n      input_distribution:\
+      \ {params: {max: 8320, mean: 8224, min: 8192, std_dev: 32},\n        type: gaussian},\
+      \ output_distribution: {params: {max: 32, mean: 16, min: 4,\n          std_dev:\
+      \ 4}, type: gaussian}, prefix_group: system-prompt-F, prefix_length: 8192,\n\
+      \      rate_fraction: 0.1, streaming: true}, {arrival: {process: poisson}, id:\
+      \ rag-tenant-G,\n      input_distribution: {params: {max: 8320, mean: 8224,\
+      \ min: 8192, std_dev: 32},\n        type: gaussian}, output_distribution: {params:\
+      \ {max: 32, mean: 16, min: 4,\n          std_dev: 4}, type: gaussian}, prefix_group:\
+      \ system-prompt-G, prefix_length: 8192,\n      rate_fraction: 0.1, streaming:\
+      \ true}, {arrival: {process: poisson}, id: rag-tenant-H,\n      input_distribution:\
+      \ {params: {max: 8320, mean: 8224, min: 8192, std_dev: 32},\n        type: gaussian},\
+      \ output_distribution: {params: {max: 32, mean: 16, min: 4,\n          std_dev:\
+      \ 4}, type: gaussian}, prefix_group: system-prompt-H, prefix_length: 8192,\n\
+      \      rate_fraction: 0.1, streaming: true}], num_requests: 3000, seed: 42,\
+      \ version: '2'}"
+  pipelineRef:
+    name: sim2real-treatment-ar
+  timeouts:
+    pipeline: 4h
+  workspaces:
+  - name: model-cache
+    persistentVolumeClaim:
+      claimName: model-pvc
+  - name: hf-credentials
+    secret:
+      secretName: hf-secret
+  - name: data-storage
+    persistentVolumeClaim:
+      claimName: data-pvc

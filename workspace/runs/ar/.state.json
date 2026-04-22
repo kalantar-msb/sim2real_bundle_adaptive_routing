@@ -1,0 +1,53 @@
+{
+  "run_name": "ar",
+  "scenario": "adaptive-routing",
+  "phases": {
+    "init": {
+      "status": "done",
+      "timestamp": "2026-04-22T14:13:26.818546+00:00"
+    },
+    "context": {
+      "status": "done",
+      "timestamp": "2026-04-22T14:13:26.860041+00:00",
+      "hash": "edacb460c5ad",
+      "cached": false,
+      "path": "/Users/kalantar/projects/go.workspace/src/github.com/kalantar-msb/sim2real_bundle_adaptive_routing/workspace/context/adaptive-routing/edacb460c5ad.md",
+      "context_file_prepared": true,
+      "context_file_populated": true
+    },
+    "translate": {
+      "status": "done",
+      "timestamp": "2026-04-22T14:58:43.502354+00:00",
+      "files": [
+        "pkg/plugins/scorer/adaptive_routing.go",
+        "pkg/plugins/scorer/adaptive_routing_test.go",
+        "pkg/plugins/register.go"
+      ],
+      "review_rounds": 2,
+      "consensus": "1/1",
+      "snapshot": "v2"
+    },
+    "treatment_derivation": {
+      "status": "done",
+      "user_approved": true,
+      "timestamp": "2026-04-22T14:56:38.904575+00:00"
+    },
+    "assembly": {
+      "status": "done",
+      "timestamp": "2026-04-22T16:18:22.670549+00:00",
+      "packages": [
+        "baseline",
+        "treatment"
+      ]
+    },
+    "summary": {
+      "status": "done",
+      "timestamp": "2026-04-22T16:18:22.671790+00:00"
+    },
+    "gate": {
+      "status": "done",
+      "timestamp": "2026-04-22T16:18:24.141702+00:00",
+      "verdict": "READY TO DEPLOY"
+    }
+  }
+}

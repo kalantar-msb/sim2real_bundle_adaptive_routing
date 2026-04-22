@@ -1,0 +1,163 @@
+time="2026-04-21T14:33:10-04:00" level=warning msg="Finding default values of vLLM version for model=qwen/qwen3-14b"
+time="2026-04-21T14:33:10-04:00" level=warning msg="Using default vLLM version=vllm/vllm-openai:v0.11.0"
+=== Simulation Metrics ===
+{
+  "instance_id": "instance_0",
+  "completed_requests": 989,
+  "still_queued": 0,
+  "still_running": 0,
+  "injected_requests": 989,
+  "total_input_tokens": 505402,
+  "total_output_tokens": 254420,
+  "vllm_estimated_duration_s": 57.280566,
+  "responses_per_sec": 17.265890843327213,
+  "tokens_per_sec": 4441.646054963912,
+  "e2e_mean_ms": 4913.164518705764,
+  "e2e_p90_ms": 6396.8154,
+  "e2e_p95_ms": 6818.6558,
+  "e2e_p99_ms": 7680.6354,
+  "ttft_mean_ms": 47.237274014155716,
+  "ttft_p90_ms": 55.539199999999994,
+  "ttft_p95_ms": 57.6984,
+  "ttft_p99_ms": 63.81036,
+  "itl_mean_ms": 18.91216725100228,
+  "itl_p90_ms": 21.177,
+  "itl_p95_ms": 22.615,
+  "itl_p99_ms": 24.862,
+  "scheduling_delay_p99_ms": 37.54524,
+  "preemption_count": 0,
+  "dropped_unservable": 0,
+  "length_capped_requests": 0,
+  "timed_out_requests": 0
+}
+=== Simulation Metrics ===
+{
+  "instance_id": "instance_1",
+  "completed_requests": 983,
+  "still_queued": 0,
+  "still_running": 0,
+  "injected_requests": 983,
+  "total_input_tokens": 510432,
+  "total_output_tokens": 252391,
+  "vllm_estimated_duration_s": 57.272233,
+  "responses_per_sec": 17.163640188431277,
+  "tokens_per_sec": 4406.865016071575,
+  "e2e_mean_ms": 4900.368631739572,
+  "e2e_p90_ms": 6381.7914,
+  "e2e_p95_ms": 6717.2172,
+  "e2e_p99_ms": 7584.7152399999995,
+  "ttft_mean_ms": 47.331577822990845,
+  "ttft_p90_ms": 56.007,
+  "ttft_p95_ms": 58.3889,
+  "ttft_p99_ms": 64.60536,
+  "itl_mean_ms": 18.898342781636426,
+  "itl_p90_ms": 21.031,
+  "itl_p95_ms": 22.4,
+  "itl_p99_ms": 24.932,
+  "scheduling_delay_p99_ms": 38.051779999999994,
+  "preemption_count": 0,
+  "dropped_unservable": 0,
+  "length_capped_requests": 0,
+  "timed_out_requests": 0
+}
+=== Simulation Metrics ===
+{
+  "instance_id": "instance_2",
+  "completed_requests": 1026,
+  "still_queued": 0,
+  "still_running": 0,
+  "injected_requests": 1026,
+  "total_input_tokens": 1575400,
+  "total_output_tokens": 255583,
+  "vllm_estimated_duration_s": 64.730115,
+  "responses_per_sec": 15.850427579187834,
+  "tokens_per_sec": 3948.4403820385614,
+  "e2e_mean_ms": 12269.813656920078,
+  "e2e_p90_ms": 17239.308500000003,
+  "e2e_p95_ms": 18442.704999999994,
+  "e2e_p99_ms": 20666.885,
+  "ttft_mean_ms": 426.45394054580896,
+  "ttft_p90_ms": 1188.049,
+  "ttft_p95_ms": 1815.6789999999994,
+  "ttft_p99_ms": 2229.2290000000003,
+  "itl_mean_ms": 47.540289718017235,
+  "itl_p90_ms": 57.813,
+  "itl_p95_ms": 58.924,
+  "itl_p99_ms": 60.991,
+  "scheduling_delay_p99_ms": 2167.82725,
+  "preemption_count": 0,
+  "dropped_unservable": 0,
+  "length_capped_requests": 0,
+  "timed_out_requests": 0
+}
+=== Simulation Metrics ===
+{
+  "instance_id": "instance_3",
+  "completed_requests": 1002,
+  "still_queued": 0,
+  "still_running": 0,
+  "injected_requests": 1002,
+  "total_input_tokens": 1537098,
+  "total_output_tokens": 257404,
+  "vllm_estimated_duration_s": 64.650099,
+  "responses_per_sec": 15.498816173506556,
+  "tokens_per_sec": 3981.49428974579,
+  "e2e_mean_ms": 12653.28988223553,
+  "e2e_p90_ms": 17464.076100000002,
+  "e2e_p95_ms": 18700.6364,
+  "e2e_p99_ms": 20790.85778,
+  "ttft_mean_ms": 425.2754371257485,
+  "ttft_p90_ms": 1202.0446000000004,
+  "ttft_p95_ms": 1714.9918499999997,
+  "ttft_p99_ms": 2084.3536,
+  "itl_mean_ms": 47.597131046914576,
+  "itl_p90_ms": 57.885,
+  "itl_p95_ms": 58.876,
+  "itl_p99_ms": 61.026,
+  "scheduling_delay_p99_ms": 2002.03621,
+  "preemption_count": 0,
+  "dropped_unservable": 0,
+  "length_capped_requests": 0,
+  "timed_out_requests": 0
+}
+=== Simulation Metrics ===
+{
+  "instance_id": "cluster",
+  "completed_requests": 4000,
+  "still_queued": 0,
+  "still_running": 0,
+  "injected_requests": 4000,
+  "total_input_tokens": 4128332,
+  "total_output_tokens": 1019798,
+  "vllm_estimated_duration_s": 64.730115,
+  "responses_per_sec": 61.79503929507927,
+  "tokens_per_sec": 15754.614370760812,
+  "e2e_mean_ms": 8735.901837,
+  "e2e_p90_ms": 15782.359600000002,
+  "e2e_p95_ms": 17394.940799999997,
+  "e2e_p99_ms": 19988.71615,
+  "ttft_mean_ms": 239.228084,
+  "ttft_p90_ms": 861.4549000000001,
+  "ttft_p95_ms": 1199.4366999999993,
+  "ttft_p99_ms": 2085.4051299999996,
+  "itl_mean_ms": 33.32384159608079,
+  "itl_p90_ms": 56.167,
+  "itl_p95_ms": 57.855,
+  "itl_p99_ms": 60.316,
+  "scheduling_delay_p99_ms": 2028.67718,
+  "preemption_count": 0,
+  "dropped_unservable": 0,
+  "length_capped_requests": 0,
+  "timed_out_requests": 0
+}
+=== Anomaly Counters ===
+Priority Inversions: 0
+HOL Blocking Events: 1
+Rejected Requests (Admission): 0
+Rejected Requests (Routing): 0
+Dropped Unservable: 0
+Length-Capped Requests: 0
+=== KV Cache Metrics ===
+Preemption Rate: 0.0000
+Cache Hit Rate: 0.2799
+KV Thrashing Rate: 0.0000

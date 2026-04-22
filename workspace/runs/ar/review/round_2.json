@@ -1,0 +1,16 @@
+{
+  "round": 2,
+  "timestamp": "2026-04-22T14:58:04.922324+00:00",
+  "verdict": "APPROVE",
+  "consensus": true,
+  "approve_count": 1,
+  "total_successful": 1,
+  "criteria": {
+    "fidelity": "PASS",
+    "code_quality": "PASS",
+    "registration": "PASS",
+    "config_correctness": "PASS",
+    "assembly_simulation": "PASS",
+    "treatment_config_constraint": "PASS"
+  }
+}

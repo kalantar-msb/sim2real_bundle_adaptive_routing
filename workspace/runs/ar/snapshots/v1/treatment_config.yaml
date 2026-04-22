@@ -1,0 +1,36 @@
+apiVersion: inference.networking.x-k8s.io/v1alpha1
+kind: EndpointPickerConfig
+plugins:
+  - type: single-profile-handler
+  - type: tokenizer
+    parameters:
+      modelName: Qwen/Qwen3-14B
+      udsTokenizerConfig:
+        socketFile: /tmp/tokenizer/tokenizer-uds.socket
+  - type: adaptive-routing-scorer
+    parameters:
+      spreadSensitivity: 4.0
+      qdCeiling: 10.0
+      basePressureDamping: 0.3
+      tokenProcessorConfig:
+        blockSize: 64
+      indexerConfig:
+        speculativeIndexing: true
+        tokenizersPoolConfig:
+          modelName: Qwen/Qwen3-14B
+          local: null
+          hf: null
+          uds:
+            socketFile: /tmp/tokenizer/tokenizer-uds.socket
+      kvEventsConfig:
+        topicFilter: "kv@"
+        concurrency: 4
+        discoverPods: false
+        zmqEndpoint: "tcp://*:5557"
+  - type: max-score-picker
+schedulingProfiles:
+  - name: default
+    plugins:
+      - pluginRef: adaptive-routing-scorer
+        weight: 1.0
+      - pluginRef: max-score-picker

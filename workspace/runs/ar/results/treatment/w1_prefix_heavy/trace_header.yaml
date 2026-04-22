@@ -1,0 +1,11 @@
+trace_version: 2
+time_unit: us
+created_at: "2026-04-22T16:34:47Z"
+mode: real
+warm_up_requests: 0
+workload_seed: 42
+workload_spec: /workspace/workload.yaml
+server:
+    type: vllm
+    model: Qwen/Qwen3-14B
+network: {}

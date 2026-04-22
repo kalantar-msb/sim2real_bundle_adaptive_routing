@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "namespace": "kalantar",
+  "registry": "ghcr.io/kalantar",
+  "repo_name": "llm-d-inference-scheduler",
+  "storage_class": "ibm-spectrum-scale-fileset",
+  "is_openshift": true,
+  "container_runtime": "podman",
+  "created_at": "2026-04-22T14:12:30Z",
+  "pipeline_commit": "c0a4e55",
+  "epp_image": "ghcr.io/kalantar/llm-d-inference-scheduler:ar",
+  "stages": {
+    "setup": {
+      "status": "completed",
+      "completed_at": "2026-04-22T14:12:30Z",
+      "summary": "Namespace kalantar configured, PVCs created, Tekton tasks deployed"
+    },
+    "prepare": {
+      "status": "pending"
+    },
+    "deploy": {
+      "status": "pending",
+      "last_completed_step": "build_epp"
+    },
+    "results": {
+      "status": "pending"
+    }
+  }
+}

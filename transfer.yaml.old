@@ -1,0 +1,57 @@
+kind: sim2real-transfer
+version: 3
+
+scenario: admission_control
+
+algorithm:
+  source: algorithm/admission.go
+
+baseline:
+  real:
+    notes: |
+      Note that inference objective is configured like the following
+
+      ```yaml
+      inferenceObjectives:
+        - name: critical
+          priority: 100
+        - name: standard
+          priority: 0
+        - name: sheddable
+          priority: -10
+        - name: batch
+          priority: -50
+      ````
+
+      Use the random picker plugin for the real baseline generation:
+
+      ```yaml
+      apiVersion: inference.networking.x-k8s.io/v1alpha1
+      kind: EndpointPickerConfig
+      plugins:
+      - type: random-picker
+      schedulingProfiles:
+      - name: default
+        plugins:
+        - pluginRef: random-picker
+          weight: 1
+      ````
+
+workloads:
+- workloads/w1_under.yaml
+- workloads/w1_mid.yaml
+- workloads/w1_over.yaml
+- workloads/w2_under.yaml
+- workloads/w2_mid.yaml
+- workloads/w2_over.yaml
+
+hints:
+  files:
+  - README.md
+  text: You need to override the saturation detection scheme in the legacy admission control in the treatment config generation by disabling it by making it ineffective using saturationDetector the values basically ineffective so the system is never considered saturation, resulting in an always admit policy when it reaches our controller.
+
+context:
+  files:
+  - ../../inference-sim/sim2real/blis-context.md
+  - gaie_context.md
+  - llm-d-inference-scheduler-context.md

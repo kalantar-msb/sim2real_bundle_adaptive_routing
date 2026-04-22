@@ -1,0 +1,87 @@
+# W3: Prefix-critical — huge prefixes, tiny outputs, low-moderate load
+#
+# Eight prefix groups with very long prefixes (8192 tokens).
+# Input is ~99% prefix (8192 of ~8224 tokens). Output is minimal (mean 16).
+# Prefill cost IS the E2E — a cache hit saves ~8192 tokens of compute.
+# At 30 QPS there's no queue pressure, so prefix-chasing can't cause overload.
+# Prefix-aware routers (baseline, evolved) concentrate groups on instances
+# and get high cache hits. Glia scatters all 8 groups across every instance,
+# forcing redundant prefills of 8192-token prefixes.
+
+version: "2"
+seed: 42
+aggregate_rate: 30
+num_requests: 3000
+
+clients:
+  - id: "rag-tenant-A"
+    prefix_group: "system-prompt-A"
+    prefix_length: 8192
+    rate_fraction: 0.15
+    streaming: true
+    arrival: {process: poisson}
+    input_distribution: {type: gaussian, params: {mean: 8224, std_dev: 32, min: 8192, max: 8320}}
+    output_distribution: {type: gaussian, params: {mean: 16, std_dev: 4, min: 4, max: 32}}
+
+  - id: "rag-tenant-B"
+    prefix_group: "system-prompt-B"
+    prefix_length: 8192
+    rate_fraction: 0.15
+    streaming: true
+    arrival: {process: poisson}
+    input_distribution: {type: gaussian, params: {mean: 8224, std_dev: 32, min: 8192, max: 8320}}
+    output_distribution: {type: gaussian, params: {mean: 16, std_dev: 4, min: 4, max: 32}}
+
+  - id: "rag-tenant-C"
+    prefix_group: "system-prompt-C"
+    prefix_length: 8192
+    rate_fraction: 0.15
+    streaming: true
+    arrival: {process: poisson}
+    input_distribution: {type: gaussian, params: {mean: 8224, std_dev: 32, min: 8192, max: 8320}}
+    output_distribution: {type: gaussian, params: {mean: 16, std_dev: 4, min: 4, max: 32}}
+
+  - id: "rag-tenant-D"
+    prefix_group: "system-prompt-D"
+    prefix_length: 8192
+    rate_fraction: 0.15
+    streaming: true
+    arrival: {process: poisson}
+    input_distribution: {type: gaussian, params: {mean: 8224, std_dev: 32, min: 8192, max: 8320}}
+    output_distribution: {type: gaussian, params: {mean: 16, std_dev: 4, min: 4, max: 32}}
+
+  - id: "rag-tenant-E"
+    prefix_group: "system-prompt-E"
+    prefix_length: 8192
+    rate_fraction: 0.10
+    streaming: true
+    arrival: {process: poisson}
+    input_distribution: {type: gaussian, params: {mean: 8224, std_dev: 32, min: 8192, max: 8320}}
+    output_distribution: {type: gaussian, params: {mean: 16, std_dev: 4, min: 4, max: 32}}
+
+  - id: "rag-tenant-F"
+    prefix_group: "system-prompt-F"
+    prefix_length: 8192
+    rate_fraction: 0.10
+    streaming: true
+    arrival: {process: poisson}
+    input_distribution: {type: gaussian, params: {mean: 8224, std_dev: 32, min: 8192, max: 8320}}
+    output_distribution: {type: gaussian, params: {mean: 16, std_dev: 4, min: 4, max: 32}}
+
+  - id: "rag-tenant-G"
+    prefix_group: "system-prompt-G"
+    prefix_length: 8192
+    rate_fraction: 0.10
+    streaming: true
+    arrival: {process: poisson}
+    input_distribution: {type: gaussian, params: {mean: 8224, std_dev: 32, min: 8192, max: 8320}}
+    output_distribution: {type: gaussian, params: {mean: 16, std_dev: 4, min: 4, max: 32}}
+
+  - id: "rag-tenant-H"
+    prefix_group: "system-prompt-H"
+    prefix_length: 8192
+    rate_fraction: 0.10
+    streaming: true
+    arrival: {process: poisson}
+    input_distribution: {type: gaussian, params: {mean: 8224, std_dev: 32, min: 8192, max: 8320}}
+    output_distribution: {type: gaussian, params: {mean: 16, std_dev: 4, min: 4, max: 32}}

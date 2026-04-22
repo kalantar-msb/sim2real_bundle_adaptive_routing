@@ -1,0 +1,28 @@
+# W2: Mixed warm + cold traffic
+#
+# 50% of requests use a shared prefix (warm — cache builds up).
+# 50% have NO prefix (cold — no cache affinity). Both groups arrive
+# concurrently throughout the run. The prefix scorer still has weight 3
+# but returns ~equal scores for cold requests, diluting the load signal.
+
+version: "2"
+seed: 42
+aggregate_rate: 80
+num_requests: 4000
+
+clients:
+  - id: "warm-steady"
+    prefix_group: "shared-context"
+    prefix_length: 1024
+    rate_fraction: 0.50
+    streaming: true
+    arrival: {process: poisson}
+    input_distribution: {type: gaussian, params: {mean: 512, std_dev: 128, min: 128, max: 1024}}
+    output_distribution: {type: gaussian, params: {mean: 256, std_dev: 64, min: 32, max: 512}}
+
+  - id: "cold-burst"
+    rate_fraction: 0.50
+    streaming: true
+    arrival: {process: poisson}
+    input_distribution: {type: gaussian, params: {mean: 512, std_dev: 128, min: 128, max: 1024}}
+    output_distribution: {type: gaussian, params: {mean: 256, std_dev: 64, min: 32, max: 512}}
